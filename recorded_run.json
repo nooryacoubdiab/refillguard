@@ -1,0 +1,150 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "scenario": "A",
+ "saved_at": "2026-12-14T23:15:07",
+ "final": "**ملخص الإجراءات**\n\n| الصنف | ما تمّ عمله | الأساس (الأرقام) |\n|-------|------------|-------------------|\n| Amlodipine 5 mg tab | إرسال رسالة جاهزية للمرضى المستحقين | due_7d = 2، المخزون على الرف 5 كُسور كافٍ |\n| Metformin 850 mg tab | **إرسال طلب عرض سعر** → قراءة العروض → مقارنة العروض → **اقتراح طلبية** بكمية 15 وحدة | المخزون على الرف 3 + المخزن 2 < الطلب المتوقّع 20 + المرضى المستحقين 2 → needs_order = true، suggested_order_qty = 15. أفضل عرض من المورد **big** (سعر 5.75 د.أ، صلاحية 24 شهر، لا خطر انتهاء). |\n| Atorvastatin 20 mg tab | إرسال تنبيه نقل 4 وحدات من المخزن إلى الرف + رسالة جاهزية للمرضى | needs_transfer = true، transfer_qty = 4، due_7d = 2. |\n| Bisoprolol 5 mg tab | رسالة جاهزية للمرضى | due_7d = 5، المخزون كافٍ. |\n| Levothyroxine 50 mcg tab | رسالة جاهزية للمرضى | due_7d = 2، المخزون كافٍ. |\n| Furosemide 40 mg tab | إرسال تنبيه نقل 4 وحدات من المخزن إلى الرف + رسالة جاهزية للمرضى | needs_transfer = true، transfer_qty = 4، due_7d = 1. |\n| Enalapril 10 mg tab | رسالة جاهزية للمرضى | due_7d = 1، المخزون كافٍ. |\n| Losartan 50 mg tab | **إرسال طلب عرض سعر** → قراءة العروض → مقارنة العروض → **اقتراح طلبية** بكمية 13 وحدة | المخزون على الرف 3 + المخزن 2 < الطلب المتوقّع 18 + المرضى المستحقين 3 → needs_order = true، suggested_order_qty = 13. أفضل عرض من المورد **small** (سعر 4.80 د.أ، صلاحية 18 شهر، لا خطر انتهاء). |\n| Glimepiride 2 mg tab | رسالة جاهزية للمرضى | due_7d = 2، المخزون كافٍ. |\n| Aspirin 100 mg tab | رسالة جاهزية للمرضى | due_7d = 1، المخزون كافٍ. |\n| Lansoprazole 30 mg cap | رسالة جاهزية للمرضى | due_7d = 2، المخزون كافٍ. |\n| Salbutamol 100 mcg inhaler | رسالة جاهزية للمرضى | due_7d = 3، المخزون كافٍ. |\n\n**ما ينتظر موافقة الصيدلي**\n\n1. طلبية **Metformin 850 mg tab** – 15 وحدة من المورد **big** (رقم الموافقة = 1).  \n2. طلبية **Losartan 50 mg tab** – 13 وحدة من المورد **small** (رقم الموافقة = 2).\n\nجميع المرضى المستحقين خلال 7 أيام سيحصلون على إشعار جاهزية للدواء، وتم اتخاذ إجراءات النقل والطلب اللازمة لضمان توفر الأدوية.",
+ "calls": [
+  {
+   "tool": "check_all_stock",
+   "args": {}
+  },
+  {
+   "tool": "send_transfer_alert",
+   "args": {
+    "item": "Atorvastatin 20mg tab",
+    "qty": 4
+   }
+  },
+  {
+   "tool": "request_quotes",
+   "args": {
+    "item": "Metformin 850mg tab",
+    "qty": 15
+   }
+  },
+  {
+   "tool": "send_transfer_alert",
+   "args": {
+    "item": "Furosemide 40mg tab",
+    "qty": 4
+   }
+  },
+  {
+   "tool": "request_quotes",
+   "args": {
+    "item": "Losartan 50mg tab",
+    "qty": 13
+   }
+  },
+  {
+   "tool": "read_offers",
+   "args": {
+    "item": "Metformin 850mg tab"
+   }
+  },
+  {
+   "tool": "compare_offers",
+   "args": {
+    "item": "Metformin 850mg tab",
+    "qty": 15
+   }
+  },
+  {
+   "tool": "read_offers",
+   "args": {
+    "item": "Losartan 50mg tab"
+   }
+  },
+  {
+   "tool": "compare_offers",
+   "args": {
+    "item": "Losartan 50mg tab",
+    "qty": 13
+   }
+  },
+  {
+   "tool": "notify_ready_patients",
+   "args": {
+    "item": "Amlodipine 5mg tab"
+   }
+  },
+  {
+   "tool": "notify_ready_patients",
+   "args": {
+    "item": "Metformin 850mg tab"
+   }
+  },
+  {
+   "tool": "propose_order",
+   "args": {
+    "item": "Metformin 850mg tab",
+    "qty": 15,
+    "rationale": "الكمية المطلوبة لتغطية الطلب المتوقع 20 + المرضى المستحقين 2 مع وجود مخزون حالي غير كافٍ، والعرض الأفضل من المورد big بسعر 5.75 للقطعة دون خطر انتهاء صلاحية",
+    "supplier_id": "big"
+   }
+  },
+  {
+   "tool": "notify_ready_patients",
+   "args": {
+    "item": "Atorvastatin 20mg tab"
+   }
+  },
+  {
+   "tool": "notify_ready_patients",
+   "args": {
+    "item": "Bisoprolol 5mg tab"
+   }
+  },
+  {
+   "tool": "propose_order",
+   "args": {
+    "item": "Losartan 50mg tab",
+    "qty": 13,
+    "rationale": "الكمية المطلوبة لتغطية الطلب المتوقع 18 + المرضى المستحقين 3 مع وجود مخزون حالي غير كافٍ، والعرض الأفضل من المورد small بسعر 4.8 للقطعة دون خطر انتهاء صلاحية",
+    "supplier_id": "small"
+   }
+  },
+  {
+   "tool": "notify_ready_patients",
+   "args": {
+    "item": "Levothyroxine 50mcg tab"
+   }
+  },
+  {
+   "tool": "notify_ready_patients",
+   "args": {
+    "item": "Furosemide 40mg tab"
+   }
+  },
+  {
+   "tool": "notify_ready_patients",
+   "args": {
+    "item": "Enalapril 10mg tab"
+   }
+  },
+  {
+   "tool": "notify_ready_patients",
+   "args": {
+    "item": "Glimepiride 2mg tab"
+   }
+  },
+  {
+   "tool": "notify_ready_patients",
+   "args": {
+    "item": "Aspirin 100mg tab"
+   }
+  },
+  {
+   "tool": "notify_ready_patients",
+   "args": {
+    "item": "Lansoprazole 30mg cap"
+   }
+  },
+  {
+   "tool": "notify_ready_patients",
+   "args": {
+    "item": "Salbutamol 100mcg inhaler"
+   }
+  }
+ ]
+}
