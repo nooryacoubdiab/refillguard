@@ -1,0 +1,132 @@
+[
+ {
+  "product": "AMLODIPINE 5MG TAB",
+  "price": 4.37,
+  "days": 1,
+  "bulk": {
+   "qty": 30,
+   "pct": 12
+  },
+  "expiry_months": 18
+ },
+ {
+  "product": "METFORMIN 850MG TAB",
+  "price": 5.82,
+  "days": 1,
+  "bulk": {
+   "qty": 30,
+   "pct": 12
+  },
+  "expiry_months": 18
+ },
+ {
+  "product": "ATORVASTATIN 20MG TAB",
+  "price": 1.89,
+  "days": 1,
+  "bulk": {
+   "qty": 30,
+   "pct": 12
+  },
+  "expiry_months": 18
+ },
+ {
+  "product": "BISOPROLOL 5MG TAB",
+  "price": 3.91,
+  "days": 1,
+  "bulk": {
+   "qty": 30,
+   "pct": 12
+  },
+  "expiry_months": 18
+ },
+ {
+  "product": "LEVOTHYROXINE 50MCG TAB",
+  "price": 3.03,
+  "days": 1,
+  "bulk": {
+   "qty": 30,
+   "pct": 12
+  },
+  "expiry_months": 18
+ },
+ {
+  "product": "FUROSEMIDE 40MG TAB",
+  "price": 4.54,
+  "days": 1,
+  "bulk": {
+   "qty": 30,
+   "pct": 12
+  },
+  "expiry_months": 18
+ },
+ {
+  "product": "ENALAPRIL 10MG TAB",
+  "price": 1.8,
+  "days": 1,
+  "bulk": {
+   "qty": 30,
+   "pct": 12
+  },
+  "expiry_months": 18
+ },
+ {
+  "product": "LOSARTAN 50MG TAB",
+  "price": 4.8,
+  "days": 1,
+  "bulk": {
+   "qty": 30,
+   "pct": 12
+  },
+  "expiry_months": 18
+ },
+ {
+  "product": "GLIMEPIRIDE 2MG TAB",
+  "price": 1.04,
+  "days": 1,
+  "bulk": {
+   "qty": 30,
+   "pct": 12
+  },
+  "expiry_months": 18
+ },
+ {
+  "product": "ASPIRIN 100MG TAB",
+  "price": 2.52,
+  "days": 1,
+  "bulk": {
+   "qty": 30,
+   "pct": 12
+  },
+  "expiry_months": 18
+ },
+ {
+  "product": "LANSOPRAZOLE 30MG CAP",
+  "price": 4.01,
+  "days": 1,
+  "bulk": {
+   "qty": 30,
+   "pct": 12
+  },
+  "expiry_months": 18
+ },
+ {
+  "product": "SALBUTAMOL 100MCG INHALER",
+  "price": 3.49,
+  "days": 1,
+  "bulk": {
+   "qty": 30,
+   "pct": 12
+  },
+  "expiry_months": 18
+ },
+ {
+  "product": "AMLODIPINE 10MG TAB",
+  "price": 0.5,
+  "days": 1,
+  "bulk": {
+   "qty": 10,
+   "pct": 5
+  },
+  "expiry_months": 18
+ }
+]
